@@ -46,14 +46,13 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart">
             Add to Cart
           </button>
         </div>
     `;
 });
 
-console.log(productsHTML);
 
 const container = document.querySelector('.js-products-grid');
 if (container) {
@@ -61,4 +60,9 @@ if (container) {
 } else {
   console.warn('No element with .js-products-grid found in the DOM. Add that class to the products container in', 'amazon.html');
 }
-// ...existing code...
+
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+    button.addEventListener('click', () => {
+        console.log('added to cart');
+    });
+})
