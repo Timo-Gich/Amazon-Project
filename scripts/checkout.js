@@ -31,7 +31,6 @@ cart.forEach((cartItem) => {
       }
     });
 
-    // compute a delivery date string per-item using the selected delivery option (fallback to 7 days)
     const displayDeliveryDays = deliveryOption ? deliveryOption.deliveryDays : 7;
     const displayDeliveryDate = today.add(displayDeliveryDays, 'days').format('dddd, MMMM D');
 
@@ -128,7 +127,6 @@ document.querySelectorAll('.js-delete-link')
     });
 });
 
-// attach change listeners to the radio inputs (delegation after innerHTML injection)
 document.querySelectorAll('.delivery-option-input').forEach((input) => {
   input.addEventListener('change', (event) => {
     const inputEl = event.currentTarget;
@@ -138,10 +136,10 @@ document.querySelectorAll('.delivery-option-input').forEach((input) => {
     const productId = optionContainer.dataset.productId;
     const deliveryOptionsId = optionContainer.dataset.deliveryOptionsId;
 
-    // update storage
+    
     updateDeliveryOption(productId, deliveryOptionsId);
 
-    // update visible delivery date for this cart item
+    
     const cartItemContainer = inputEl.closest('.cart-item-container');
     if (cartItemContainer) {
       const deliveryDateEl = cartItemContainer.querySelector('.delivery-date');
@@ -153,4 +151,3 @@ document.querySelectorAll('.delivery-option-input').forEach((input) => {
     }
   });
 });
-// ...existing
