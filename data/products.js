@@ -78,6 +78,28 @@ class Clothing extends Product{
       `;
   }
 }
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
+/*
+console.log(this);
+
+const object2 = {
+  a: 2,
+  b: this.a
+}
+  */
+/*
+function logThis() {
+  console.log(this);
+}
+logThis();
+logThis.call('hello');
+*/
+// Static list of products available in the store.
+// In a real app, this data would likely come from a server API.
 
 export const products = [
   {
