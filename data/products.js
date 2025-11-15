@@ -1,6 +1,13 @@
 import {formatCurrency} from '../scripts/utils/money.js';
 
-
+// Products data and helpers
+// - `products` (exported at bottom) is the canonical product list used by the UI.
+// - `getProduct(id)` looks up a product by id and returns the Product instance.
+/**
+ * Return a Product instance matching `productId` or undefined.
+ * @param {string} productId
+ * @returns {Product|undefined}
+ */
 export function getProduct(productId) {
   let matchingProduct;
 
@@ -13,6 +20,11 @@ export function getProduct(productId) {
   return matchingProduct;
 }
 
+/**
+ * Simple Product class: stores product fields and small UI helpers.
+ * Instances are created from plain product objects in the static `products` array.
+ * This class intentionally contains only read-only helpers to keep behavior predictable.
+ */
 class Product {
   id;
   image;
@@ -29,14 +41,50 @@ class Product {
     this.priceCents = productDetails.priceCents;
   }
 
+  /**
+   * Construct a Product from a plain object (productDetails).
+   * The constructor copies the common product fields used across the app.
+   */
+
+  // Return the path for the star-rating image used in the UI
   getStarsUrl() {
-    return `images/ratings/rating-${this.rating.stars * 10}.png`
+    return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
+
+  // Return a human-friendly price string, e.g. "$10.99"
   getPrice() {
-    return `$${formatCurrency(this.priceCents)}`
+    return `$${formatCurrency(this.priceCents)}`;
   }
 
 }
+
+class Clothing extends Product{
+  sizeChartLink;
+
+  constructor(productDetails) {
+    super(productDetails);
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+}
+const tshirt = new Clothing({
+    id: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
+    image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
+    name: "Adults Plain Cotton T-Shirt - 2 Pack",
+    rating: {
+      stars: 4.5,
+      count: 56
+    },
+    priceCents: 799,
+    keywords: [
+      "tshirts",
+      "apparel",
+      "mens"
+    ],
+    type: "clothing",
+    sizeChartLink: "images/clothing-size-chart.png"
+  });
+  console.log(tshirt);
+  console.log(tshirt.getPrice());
 
 export const products = [
   {

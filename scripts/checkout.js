@@ -1,3 +1,5 @@
+// Entry point for the checkout page. Import renderer helpers and run them
+// to populate the order and payment summary UI.
 import {renderOrderSummary} from './checkout/orderSummary.js';
 import {renderPaymentSummary} from './checkout/paymentSummary.js';
 //import '../data/cart-class.js';

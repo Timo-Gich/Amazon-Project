@@ -1,12 +1,16 @@
+// Renders the right-hand payment summary box on checkout.
+// Calculates subtotal, shipping, tax and renders totals.
 import {cart} from '../../data/cart.js';
 import {getProduct} from '../../data/products.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
 import {formatCurrency} from '../utils/money.js';
 
 export function renderPaymentSummary() {
+  // Totals are tracked in cents to avoid floating point issues
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
+  // Sum product line totals and shipping costs
   cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     productPriceCents += product.priceCents * cartItem.quantity;
@@ -16,6 +20,7 @@ export function renderPaymentSummary() {
   });
 
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
+  // Simple 10% tax example (rounded as needed by format function)
   const taxCents = totalBeforeTaxCents * 0.1;
   const totalCents = totalBeforeTaxCents + taxCents;
 

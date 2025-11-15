@@ -1,3 +1,8 @@
+// Renders the order summary on the checkout page.
+// Responsibilities:
+// - Read `cart` items, look up product and delivery data
+// - Build the HTML for each cart item and inject it into `.js-order-summary`
+// - Wire delete and delivery-option handlers
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
@@ -7,6 +12,7 @@ import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js'
 import {renderPaymentSummary} from './paymentSummary.js';
 
 export function renderOrderSummary() {
+  // Build HTML for the order summary incrementally
   let cartSummaryHTML = '';
 
   cart.forEach((cartItem) => {
@@ -16,7 +22,8 @@ export function renderOrderSummary() {
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    const deliveryOption = getDeliveryOption(deliveryOptionId);
+  // Resolve the selected delivery option for this cart item (fallbacks handled by helper)
+  const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
     const deliveryDate = today.add(
@@ -27,7 +34,8 @@ export function renderOrderSummary() {
       'dddd, MMMM D'
     );
 
-    cartSummaryHTML += `
+  // Append the rendered cart item to the output HTML
+  cartSummaryHTML += `
       <div class="cart-item-container js-cart-item-container
         js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
@@ -70,6 +78,8 @@ export function renderOrderSummary() {
     `;
   });
 
+  // Render the delivery option radio controls for a cart item. Each option includes
+  // a delivery date, a price label and a radio input. The selected option is checked.
   function deliveryOptionsHTML(matchingProduct, cartItem) {
     let html = '';
 
@@ -112,9 +122,13 @@ export function renderOrderSummary() {
     return html;
   }
 
+  // Inject the generated HTML into the page. The page must include
+  // an element with class `.js-order-summary`.
   document.querySelector('.js-order-summary')
     .innerHTML = cartSummaryHTML;
 
+  // Wire up delete handlers for the remove control rendered per-item. When clicked
+  // this will remove the item from storage and from the DOM, and refresh totals.
   document.querySelectorAll('.js-delete-link')
     .forEach((link) => {
       link.addEventListener('click', () => {
@@ -130,6 +144,8 @@ export function renderOrderSummary() {
       });
     });
 
+  // Wire delivery option change handlers. When the user selects a different option
+  // update the cart, re-render the order summary and totals.
   document.querySelectorAll('.js-delivery-option')
     .forEach((element) => {
       element.addEventListener('click', () => {

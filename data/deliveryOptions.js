@@ -1,3 +1,5 @@
+// Available delivery options used by the checkout UI. Each option contains
+// an id, an estimated delivery lead time (days) and a price in cents.
 export const deliveryOptions = [{
   id: '1',
   deliveryDays: 7,

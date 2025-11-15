@@ -1,7 +1,13 @@
+// Core page script for the amazon product listing page.
+// - Renders the product grid from `products`
+// - Wires the Add to Cart buttons to the cart API
 import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
+// Build the HTML for the product grid. This file creates a static
+// representation by concatenating strings; a small template/renderer would
+// be a possible improvement but this keeps the demo simple.
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -58,8 +64,11 @@ products.forEach((product) => {
   `;
 });
 
+// Inject into the DOM. The page must include an element with .js-products-grid
+// for this to succeed.
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+// Update the cart quantity indicator by summing cart item quantities.
 function updateCartQuantity() {
   let cartQuantity = 0;
 
@@ -67,10 +76,13 @@ function updateCartQuantity() {
     cartQuantity += cartItem.quantity;
   });
 
+  // Update the UI element that displays the current cart count.
   document.querySelector('.js-cart-quantity')
     .innerHTML = cartQuantity;
 }
 
+// Wire add-to-cart buttons after we injected HTML. Each button stores the
+// product id in a data attribute which we pass to the cart API.
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {
