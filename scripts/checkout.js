@@ -8,6 +8,8 @@ import {loadCart} from '../data/cart.js';
 // import '../data/backend-practice.js';
 
 async function loadPage() {
+    try{
+       // throw 'error1';
 
     await loadProductsFetch();
 
@@ -16,6 +18,10 @@ async function loadPage() {
             resolve();
         });
     });
+
+    } catch (error) {
+        console.error('Error loading products:', error);
+    }
 
     renderOrderSummary();
     renderPaymentSummary();

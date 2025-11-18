@@ -113,10 +113,13 @@ return new Clothing(productDetails);
   return new Product(productDetails);
 });
 console.log('loaded products');
+  }).catch(() => {
+    console.error('Error loading products data. Please try again later.');
   });
 
   return promise;
 }
+
 /*
 loadProductsFetch().then(() => {
   console.log('next step');
@@ -138,11 +141,16 @@ console.log('loaded products');
 fun();
   });
 
+  xhr.addEventListener('error', () => {
+    console.error('Error loading products data. Please try again later.');
+  });
+
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 
 }
+
 
 
 
